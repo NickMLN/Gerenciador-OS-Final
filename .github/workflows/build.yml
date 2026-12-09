@@ -13,10 +13,10 @@ jobs:
         run: |
           Write-Host "Arquivos encontrados no repositório:"
           Get-ChildItem -Recurse -File -Force -Name | Where-Object { $_ -notmatch '^\.git[\\/]' } | Sort-Object
-          $falta = @('main.js','server.js','package.json','public/index.html','public/vendor/jspdf.umd.min.js') | Where-Object { -not (Test-Path $_) }
+          $falta = @('main.js','server.js','package.json','index.html','jspdf.umd.min.js') | Where-Object { -not (Test-Path $_) }
           if ($falta) { Write-Error ("FALTAM no repositório: " + ($falta -join ', ') + ". Envie o projeto completo."); exit 1 }
-          if (-not (Test-Path 'recursos/icon.ico')) { Write-Warning "recursos/icon.ico nao encontrado: o instalador usara o icone padrao." }
-          if (-not (Test-Path 'recursos/installer.nsh')) { Write-Warning "recursos/installer.nsh nao encontrado: a pasta de dados sera criada pelo programa na 1a abertura." }
+          if (-not (Test-Path 'icon.ico')) { Write-Warning "icon.ico nao encontrado: o instalador usara o icone padrao." }
+          if (-not (Test-Path 'installer.nsh')) { Write-Warning "installer.nsh nao encontrado: a pasta de dados sera criada pelo programa na 1a abertura." }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install
