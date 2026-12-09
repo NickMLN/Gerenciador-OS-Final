@@ -24,13 +24,13 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(async () => {
     try {
       const base = baseDir();
-      const srv = await start({ dataDir: path.join(base, 'Dados'), backupDir: path.join(base, 'Backups'), publicDir: path.join(__dirname, 'public'),
+      const srv = await start({ dataDir: path.join(base, 'Dados'), backupDir: path.join(base, 'Backups'), indexFile: path.join(__dirname, 'index.html'), assets: { '/vendor/jspdf.umd.min.js': path.join(__dirname, 'jspdf.umd.min.js') },
         configFile: path.join(base, 'config.json'), logFile: path.join(base, 'sistema-os.log') });
       Menu.setApplicationMenu(null);
       win = new BrowserWindow({ width: 1280, height: 820, minWidth: 380, minHeight: 500, show: false, title: 'Controle de OS AUDIOPHONIC',
         backgroundColor: '#f1f4f6', autoHideMenuBar: true,
         webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: false },
-        ...(fs.existsSync(path.join(__dirname, 'recursos', 'icon.png')) ? { icon: path.join(__dirname, 'recursos', 'icon.png') } : {}) });
+        ...(fs.existsSync(path.join(__dirname, 'icon.png')) ? { icon: path.join(__dirname, 'icon.png') } : {}) });
       win.once('ready-to-show', () => { win.maximize(); win.show(); });
       win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
       win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(`http://127.0.0.1:${srv.port}/`)) e.preventDefault(); });

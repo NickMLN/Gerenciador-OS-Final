@@ -21,7 +21,7 @@ const SETTINGS = ['os_cfg', 'os_last'];
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 const MIME = { '.js': 'text/javascript', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css' };
 
-module.exports = async function start({ dataDir, backupDir, publicDir, configFile, logFile }) {
+module.exports = async function start({ dataDir, backupDir, indexFile, assets = {}, configFile, logFile }) {
   const log = m => { try { if (logFile) fs.appendFileSync(logFile, new Date().toISOString() + ' ' + m + '\n'); } catch (_) {} };
   const DEF = { proximaOS: 1, backupExtra: '' };
   const readConfig = () => { try { return Object.assign({}, DEF, JSON.parse(fs.readFileSync(configFile, 'utf8').replace(/^\uFEFF/, ''))); } catch (_) { return Object.assign({}, DEF); } };
@@ -108,14 +108,13 @@ module.exports = async function start({ dataDir, backupDir, publicDir, configFil
         if (url.searchParams.get('k') === token) hdr['Set-Cookie'] = `sid=${token}; Path=/; HttpOnly; SameSite=Strict`;
         else if (!hasCookie(req)) return send(res, 403, { erro: 'Acesso negado.' });
         const json = JSON.stringify(boot()).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-        const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8').replace('window.__DB=null;/*BOOT*/', () => 'window.__DB=' + json + ';');
+        const html = fs.readFileSync(indexFile, 'utf8').replace('window.__DB=null;/*BOOT*/', () => 'window.__DB=' + json + ';');
         res.writeHead(200, Object.assign(hdr, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP }));
         return res.end(html);
       }
-      let rel; try { rel = decodeURIComponent(u); } catch (_) { return send(res, 400, { erro: 'Endereço inválido.' }); }
-      const f = path.join(publicDir, path.normalize(rel));
-      if (rel === '/index.html' || !path.resolve(f).startsWith(path.resolve(publicDir) + path.sep)) return send(res, 404, { erro: 'Não encontrado.' });
-      let buf; try { buf = fs.readFileSync(f); } catch (_) { return send(res, 404, { erro: 'Não encontrado.' }); }
+      const f = assets[u];                       // só arquivos de uma lista fixa (nada de navegar por pastas)
+      let buf; try { buf = f && fs.readFileSync(f); } catch (_) { buf = null; }
+      if (!buf) return send(res, 404, { erro: 'Não encontrado.' });
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
       res.end(buf);
     } catch (e) {

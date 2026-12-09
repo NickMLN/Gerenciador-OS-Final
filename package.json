@@ -25,13 +25,14 @@
       "pt-BR"
     ],
     "directories": {
-      "buildResources": "recursos"
+      "buildResources": "."
     },
     "files": [
       "main.js",
       "server.js",
-      "public/**",
-      "recursos/icon.png",
+      "index.html",
+      "jspdf.umd.min.js",
+      "icon.png",
       "package.json",
       "!node_modules/sql.js/{.devcontainer,documentation_index.md,logo.svg,AUTHORS,CONTRIBUTING.md}",
       "!node_modules/sql.js/dist/{*.zip,sql-asm*,*debug*,worker*}"
