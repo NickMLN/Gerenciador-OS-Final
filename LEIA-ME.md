@@ -3,7 +3,7 @@
 Programa para Windows 10/11 de 64 bits. Roda em janela própria (não usa navegador), com banco SQLite e backup automático.
 
 ## 1) Gerar o instalador (.exe) pelo GitHub
-1. No GitHub, abra o repositório e envie **todo o conteúdo desta pasta** para a raiz dele (inclusive a pasta oculta `.github`). Se o repositório já tiver um `index.html` antigo, pode apagá-lo.
+1. No GitHub, abra o repositório e envie **todo o conteúdo desta pasta** para a raiz dele (inclusive as pastas `.github`, `recursos` e `public`). Se o repositório já tiver um `index.html` antigo, pode apagá-lo.
 2. Aba **Actions** → **Gerar instalador Windows** → **Run workflow**.
 3. Espere terminar (alguns minutos), abra a execução e baixe **Instalador-Controle-de-OS** em *Artifacts* (vem num .zip com o .exe dentro).
 

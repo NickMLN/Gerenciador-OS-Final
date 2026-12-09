@@ -25,13 +25,13 @@
       "pt-BR"
     ],
     "directories": {
-      "buildResources": "build"
+      "buildResources": "recursos"
     },
     "files": [
       "main.js",
       "server.js",
       "public/**",
-      "build/icon.png",
+      "recursos/icon.png",
       "package.json",
       "!node_modules/sql.js/{.devcontainer,documentation_index.md,logo.svg,AUTHORS,CONTRIBUTING.md}",
       "!node_modules/sql.js/dist/{*.zip,sql-asm*,*debug*,worker*}"
@@ -45,7 +45,7 @@
           ]
         }
       ],
-      "icon": "build/icon.ico"
+      "icon": "recursos/icon.ico"
     },
     "nsis": {
       "oneClick": false,
@@ -54,10 +54,10 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "language": "1046",
-      "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico",
+      "installerIcon": "recursos/icon.ico",
+      "uninstallerIcon": "recursos/icon.ico",
       "runAfterFinish": true,
-      "include": "build/installer.nsh"
+      "include": "recursos/installer.nsh"
     },
     "artifactName": "Instalador-Controle-de-OS-${version}.exe"
   }

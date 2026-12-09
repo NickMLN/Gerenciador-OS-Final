@@ -28,7 +28,7 @@ if (!app.requestSingleInstanceLock()) {
         configFile: path.join(base, 'config.json'), logFile: path.join(base, 'sistema-os.log') });
       Menu.setApplicationMenu(null);
       win = new BrowserWindow({ width: 1280, height: 820, minWidth: 380, minHeight: 500, show: false, title: 'Controle de OS AUDIOPHONIC',
-        icon: path.join(__dirname, 'build', 'icon.png'), backgroundColor: '#f1f4f6', autoHideMenuBar: true,
+        icon: path.join(__dirname, 'recursos', 'icon.png'), backgroundColor: '#f1f4f6', autoHideMenuBar: true,
         webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: false } });
       win.once('ready-to-show', () => { win.maximize(); win.show(); });
       win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
