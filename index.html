@@ -3,7 +3,7 @@
 <title>Controle de OS AUDIOPHONIC</title>
 <script>window.__DB=null;/*BOOT*/</script>
 <script src="/vendor/jspdf.umd.min.js"></script>
-<script>try{var _t=JSON.parse(localStorage.getItem('os_theme'));if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
+<script>try{var _t=window.__DB&&window.__DB.os_theme;if(_t==='dark'||_t==='light')document.documentElement.dataset.theme=_t}catch(e){}</script>
 <style>
 :root{--bg:#f1f4f6;--sf:#fff;--tx:#17222a;--mu:#5b6b75;--bd:#d3dce1;--ac:#0f6674;--ac2:#0a4a55;--acx:#fff;--wn:#a35f00;--wb:#fff3dc;--ok:#1f7a38;--ob:#e3f5e8;--er:#b3261e;--sh:0 1px 3px rgba(15,40,50,.12);--r:10px;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171b;--sf:#1a242a;--tx:#e6edf0;--mu:#9aabb4;--bd:#30424b;--ac:#4cb5c4;--ac2:#7fd0dc;--acx:#06191d;--wn:#f0b252;--wb:#3a2c10;--ok:#6fcb86;--ob:#17321f;--er:#ff8a80;--sh:none;color-scheme:dark}}
@@ -115,8 +115,8 @@ const MASK={cep:v=>dig(v).slice(0,8).replace(/(\d{5})(\d)/,'$1-$2'),uf:v=>v.repl
 /* ===== Persistência ===== */
 let wq=Promise.resolve();
 const Store={
-  get(k,d){if(k==='os_theme'){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(x){return d}}const v=(window.__DB||{})[k];return v==null?d:v},
-  set(k,v){if(k==='os_theme'){try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}return true}
+  get(k,d){const v=(window.__DB||{})[k];return v==null?d:v},
+  set(k,v){
     (window.__DB=window.__DB||{})[k]=v;   // grava em ordem; cada gravação é uma transação no SQLite
     wq=wq.then(()=>fetch('/api/store',{method:'PUT',headers:{'X-App':'1','Content-Type':'application/json'},body:JSON.stringify({k,v})}).then(r=>{if(!r.ok)throw new Error(r.status)})).catch(()=>toast('Erro ao gravar no banco de dados. Chame o suporte.',1));
     return true}};
@@ -245,7 +245,7 @@ function pdf(o,saida){
  const sig=yy=>{d.setLineWidth(.3);d.line(X,yy,X+80,yy);d.line(R-80,yy,R,yy);d.setFont('helvetica','normal');d.setFontSize(9);
   T('Cliente',X+40,yy+5,{align:'center'});T('Atendente: '+(o.atendente||'Geral'),R-40,yy+5,{align:'center'})};
  blk('Observação :',o.obs,8);blk('Solicitação / Defeito :',o.defeito,10);
- blk('Diagnóstico / Laudo :',saida?o.laudo:'',saida?12:16);
+ blk('Diagnóstico / Laudo :',o.laudo,(saida||o.laudo)?12:16);
  page(40);L(y,.5);y+=7;
  const its=o.items||[];
  if(saida){d.setFont('helvetica','normal');d.setFontSize(9.5);T(o.garantia?'Garantia : '+o.garantia:'Data de garantia não informada.',X,y);y+=11}

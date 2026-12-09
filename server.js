@@ -17,7 +17,7 @@ const COLL = {
   os_customers: { sql: 'INSERT INTO customers(id,nome,doc,data) VALUES(?,?,?,?)', table: 'customers', cols: c => [c.id, c.cliente || '', c.doc || ''] },
   os_products:  { sql: 'INSERT INTO products(id,nome,data) VALUES(?,?,?)', table: 'products', cols: p => [p.id, p.nome || ''] }
 };
-const SETTINGS = ['os_cfg', 'os_last'];
+const SETTINGS = ['os_cfg', 'os_last', 'os_theme'];
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 const MIME = { '.js': 'text/javascript', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css' };
 
@@ -80,7 +80,7 @@ module.exports = async function start({ dataDir, backupDir, indexFile, assets = 
 
   const boot = () => ({
     os_orders: list('SELECT data FROM orders ORDER BY num, rowid'), os_customers: list('SELECT data FROM customers ORDER BY nome'),
-    os_products: list('SELECT data FROM products ORDER BY nome'), os_cfg: getSet('os_cfg', {}), os_last: getSet('os_last', 0)
+    os_products: list('SELECT data FROM products ORDER BY nome'), os_cfg: getSet('os_cfg', {}), os_last: getSet('os_last', 0), os_theme: getSet('os_theme', null)
   });
 
   const token = crypto.randomBytes(24).toString('hex');
