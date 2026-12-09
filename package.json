@@ -1,0 +1,64 @@
+{
+  "name": "controle-os",
+  "version": "1.0.0",
+  "description": "Controle de OS AUDIOPHONIC",
+  "main": "main.js",
+  "author": "Audiophonic",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "sql.js": "1.10.3"
+  },
+  "devDependencies": {
+    "electron": "33.2.0",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "br.com.audiophonic.controleos",
+    "productName": "Controle de OS",
+    "copyright": "Audiophonic",
+    "compression": "maximum",
+    "electronLanguages": [
+      "pt-BR"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "public/**",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/sql.js/{.devcontainer,documentation_index.md,logo.svg,AUTHORS,CONTRIBUTING.md}",
+      "!node_modules/sql.js/dist/{*.zip,sql-asm*,*debug*,worker*}"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "language": "1046",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh"
+    },
+    "artifactName": "Instalador-Controle-de-OS-${version}.exe"
+  }
+}
