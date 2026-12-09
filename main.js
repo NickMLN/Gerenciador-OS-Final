@@ -28,8 +28,9 @@ if (!app.requestSingleInstanceLock()) {
         configFile: path.join(base, 'config.json'), logFile: path.join(base, 'sistema-os.log') });
       Menu.setApplicationMenu(null);
       win = new BrowserWindow({ width: 1280, height: 820, minWidth: 380, minHeight: 500, show: false, title: 'Controle de OS AUDIOPHONIC',
-        icon: path.join(__dirname, 'recursos', 'icon.png'), backgroundColor: '#f1f4f6', autoHideMenuBar: true,
-        webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: false } });
+        backgroundColor: '#f1f4f6', autoHideMenuBar: true,
+        webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, devTools: false },
+        ...(fs.existsSync(path.join(__dirname, 'recursos', 'icon.png')) ? { icon: path.join(__dirname, 'recursos', 'icon.png') } : {}) });
       win.once('ready-to-show', () => { win.maximize(); win.show(); });
       win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
       win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(`http://127.0.0.1:${srv.port}/`)) e.preventDefault(); });

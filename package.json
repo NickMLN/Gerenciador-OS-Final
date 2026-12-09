@@ -44,8 +44,7 @@
             "x64"
           ]
         }
-      ],
-      "icon": "recursos/icon.ico"
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -54,10 +53,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "language": "1046",
-      "installerIcon": "recursos/icon.ico",
-      "uninstallerIcon": "recursos/icon.ico",
-      "runAfterFinish": true,
-      "include": "recursos/installer.nsh"
+      "runAfterFinish": true
     },
     "artifactName": "Instalador-Controle-de-OS-${version}.exe"
   }
